@@ -1,5 +1,5 @@
 
-If you are using the popular @praeclarum SQLite-net library with Xamarin.Android, beginning with Android N, you need to bundle a native SQLite library with your app.  Here are the steps to do that:
+If you are using the popular praeclarum/SQLite-net library with Xamarin.Android, beginning with Android N, you need to bundle a native SQLite library with your app.  Here are the steps to do that:
 
 1.  Use the PCL version of SQLite-net from nuget.  Its package ID is `sqlite-net-pcl`
 
