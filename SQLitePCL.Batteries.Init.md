@@ -84,6 +84,10 @@ I may change this error message to improve it.  I am also considering allowing i
 
 It allows them to choose which bundle they want to use.  More to the point, they could choose SQLitePCLRaw.bundle_sqlcipher if they want.
 
+## So if my library package takes a dep on SQLitePCLRaw.bundle_green, I am taking away my users' flexibility to use, say, bundle_sqlcipher instead?
+
+Yes, that's the tradeoff.  And my advice would be to NOT give up that flexibility unless you are gaining enough ease of use to make it worth it.
+
 ## Why might it be better to do the dependencies and the Batteries.Init() call myself?
 
 Maybe your library wants to use SQLite as merely an implementation detail that is not visible to users.
