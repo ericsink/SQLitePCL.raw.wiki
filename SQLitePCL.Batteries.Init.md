@@ -50,7 +50,13 @@ From platform-specific code.  For example:
 
 ## I am referencing SQLitePCL.raw from a PCL.  Can I just call Batteries.Init() from my portable code?
 
-No.  The initialization is platform-specific, by its very nature.
+<strike>No.  The initialization is platform-specific, by its very nature.</strike>
+
+Actually, yes, you can call Batteries.Init() from portable code if you use the bait-and-switch technique.  In other words, you have to add the bundle package to both your portable project and your app project.
+
+At this time, you can't bait-and-switch from one bundle assembly to a different one.  If your PCL references bundle_green for its call to Batteries.Init(), then you need to add bundle_green to your app project -- adding bundle_sqlcipher instead will not work.
+
+(This may change in the future, but it would be a breaking change requiring rebuilds of other libs.)
 
 ## My library depends on SQLitePCL.raw.  How do I spare users of *my* library from the need to call SQLitePCL.Batteries.Init()?
 
