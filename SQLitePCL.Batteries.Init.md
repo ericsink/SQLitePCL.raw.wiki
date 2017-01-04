@@ -4,9 +4,11 @@ An initialization function provided by SQLitePCL.raw's bundle packages.
 
 ## What is `SQLitePCL.Batteries.Init()` ?
 
+The original version of the method, before the "V2" version came around.
+
 Both versions of this method do exactly the same thing.
 
-The original version of this method did not support bait-and-switch across bundle types.  I realized this was a design mistake too late, as correcting it would be a breaking change.  So I simply added a V2 version of the method.
+The original version of this method did not support bait-and-switch across bundle types.  I realized this was a design mistake too late, as correcting it would be a breaking change.  So I left the original unchanged and added a V2 version of the method.
 
 The V2 version is the preferred choice.  For that reason, the rest of this writeup speaks in terms of the V2 version.
 
@@ -58,22 +60,20 @@ From your app's platform-specific initialization code.  For example:
 
 ## I am referencing SQLitePCL.raw from a PCL.  Can I just call Batteries_V2.Init() from my portable code?
 
-<strike>No.  The initialization is platform-specific, by its very nature.</strike>
+Yes, you can call Batteries.Init() from portable code, using the bait-and-switch technique.  In other words, you have to add the bundle package to both your portable project and your app project.
 
-Actually, yes, you can call Batteries.Init() from portable code, using the bait-and-switch technique.  In other words, you have to add the bundle package to both your portable project and your app project.
-
-The original `Batteries.Init()` cannot bait-and-switch from one bundle assembly to a different one.  For example:  If your PCL references bundle_green for its call to Batteries.Init(), then you need to add bundle_green to your app project -- adding bundle_sqlcipher instead will not work.
+Note that the original `Batteries.Init()` cannot bait-and-switch from one bundle assembly to a different one.  For example:  If your PCL references bundle_green for its call to Batteries.Init(), then you need to add bundle_green to your app project -- adding bundle_sqlcipher instead will not work.
 
 But the newer `Batteries_V2.Init()` supports bait-and-switch across different types of bundles.
 
 ## My library depends on SQLitePCL.raw.  How do I spare users of *my* library from the need to call `SQLitePCL.Batteries_V2.Init()`?
 
-- Take a dep on SQLitePCLRaw.bundle_e_sqlite3 (or whatever)
+- Take a dep on SQLitePCLRaw.bundle_e_sqlite3 (or similar)
 - Call SQLitePCLRaw.Batteries_V2.Init(), preferably from a static constructor
 
-If your library is a PCL, this will be a bait-and-switch situation, so SQLitePCLRaw.bundle_whatever will need to end up in the app project one way or another.
+If your library is a PCL, this will be a bait-and-switch situation, so SQLitePCLRaw.bundle_whatever will need to end up getting added to the app project, one way or another.
 
-##  What happens if I don't call SQLitePCL.Batteries_V2.Init() at all?
+##  What happens if I my library doesn't call SQLitePCL.Batteries_V2.Init() at all?
 
 Then your library users will need to do so.
 
@@ -87,7 +87,7 @@ I may change this error message to improve it.  I am also considering allowing i
 
 ## Why might it be beneficial to just let my library's user call SQLitePCL.Batteries_V2.Init()?
 
-It allows them to choose which bundle they want to use.  More to the point, they could choose SQLitePCLRaw.bundle_sqlcipher if they want.
+It allows them to choose which bundle they want to use.  For example, they could choose SQLitePCLRaw.bundle_sqlcipher if they want.
 
 ## So if my library package takes a dep on SQLitePCLRaw.bundle_green, can my users choose, say, bundle_sqlcipher instead?
 
