@@ -1,13 +1,21 @@
-## What is `SQLitePCL.Batteries.Init()` ?
+## What is `SQLitePCL.Batteries_V2.Init()` ?
 
 An initialization function provided by SQLitePCL.raw's bundle packages.
+
+## What is `SQLitePCL.Batteries.Init()` ?
+
+Both versions of this method do exactly the same thing.
+
+The original version of this method did not support bait-and-switch across bundle types.  I realized this was a design mistake too late, as correcting it would be a breaking change.  So I simply added a V2 version of the method.
+
+The V2 version is the preferred choice.  For that reason, the rest of this writeup speaks in terms of the V2 version.
 
 ## What is a bundle package?
 
 A bundle package is a meta-package that does two things:
 
 - Use nuget dependencies to bring in other packages as needed for the platform.  These include a SQLitePCLRaw.provider package, and if needed, one or more SQLitePCLRaw.lib packages.
-- Provide the `SQLitePCL.Batteries.Init()` function to get things properly configured for that platform.
+- Provide the `SQLitePCL.Batteries_V2.Init()` function to get things properly configured for that platform.
 
 Bundle packages have ids that start with `SQLitePCLRaw.bundle_`.  For example:
 
@@ -35,46 +43,37 @@ The ISQLite3Provider abstraction hides the details of how the native code is cal
 
 The main SQLitePCL.raw assembly does not contain any implementations of ISQLite3Provider.  An implementation must be injected by calling SQLitePCL.raw.SetProvider().
 
-## What does Batteries.Init() do?
+## What does Batteries_V2.Init() do?
 
 It calls SQLitePCLRaw.SetProvider() to inject an instance of ISQLite3Provider, which tells SQLitePCL.raw how to talk to a specific instance of the native SQLite3 library.
 
-## Where should I call SQLitePCL.Batteries.Init()?
+## Where should I call SQLitePCL.Batteries_V2.Init()?
 
-From platform-specific code.  For example:
+From your app's platform-specific initialization code.  For example:
 
 - On iOS, you might call it from the FinishedLaunching() method of your AppDelegate class.
 - On Android, you might call it from somewhere in your MainApplication or MainActivity class.
 - In an MvvmCross app, you might call it from InitializeFirstChance().
 - etc
 
-## I am referencing SQLitePCL.raw from a PCL.  Can I just call Batteries.Init() from my portable code?
+## I am referencing SQLitePCL.raw from a PCL.  Can I just call Batteries_V2.Init() from my portable code?
 
 <strike>No.  The initialization is platform-specific, by its very nature.</strike>
 
-Actually, yes, you can call Batteries.Init() from portable code if you use the bait-and-switch technique.  In other words, you have to add the bundle package to both your portable project and your app project.
+Actually, yes, you can call Batteries.Init() from portable code, using the bait-and-switch technique.  In other words, you have to add the bundle package to both your portable project and your app project.
 
-At this time, you can't bait-and-switch from one bundle assembly to a different one.  If your PCL references bundle_green for its call to Batteries.Init(), then you need to add bundle_green to your app project -- adding bundle_sqlcipher instead will not work.
+The original `Batteries.Init()` cannot bait-and-switch from one bundle assembly to a different one.  For example:  If your PCL references bundle_green for its call to Batteries.Init(), then you need to add bundle_green to your app project -- adding bundle_sqlcipher instead will not work.
 
-(This may change in the future, but it would be a breaking change requiring rebuilds of other libs.)
+But the newer `Batteries_V2.Init()` supports bait-and-switch across different types of bundles.
 
-## My library depends on SQLitePCL.raw.  How do I spare users of *my* library from the need to call SQLitePCL.Batteries.Init()?
+## My library depends on SQLitePCL.raw.  How do I spare users of *my* library from the need to call `SQLitePCL.Batteries_V2.Init()`?
 
-If your library already has platform packages and a platform initialization function of some kind:
+- Take a dep on SQLitePCLRaw.bundle_e_sqlite3 (or whatever)
+- Call SQLitePCLRaw.Batteries_V2.Init(), preferably from a static constructor
 
-- From your platform packages, take a dep on SQLitePCLRaw.bundle_whatever 
-- In your platform initialization function, call SQLitePCLRaw.Batteries.Init()
+If your library is a PCL, this will be a bait-and-switch situation, so SQLitePCLRaw.bundle_whatever will need to end up in the app project one way or another.
 
-## What if I don't have any such platform-specific stuff in my library?
-
-Well, you could add such things.  But it might be kinda sad to add all that stuff just to do SQLite initialization.  Especially because your library users STILL have to:
-
-- Add a package to their app project
-- Call an init function
-
-You are simply renaming the package and the init function.
-
-##  What happens if I don't call SQLitePCL.Batteries.Init() at all?
+##  What happens if I don't call SQLitePCL.Batteries_V2.Init() at all?
 
 Then your library users will need to do so.
 
@@ -86,15 +85,17 @@ If no implementation of ISQLite3Provider is injected, all operations will throw 
 
 I may change this error message to improve it.  I am also considering allowing it to be customized, so that libraries can provide more specific instructions.
 
-## Why might it be beneficial to just let my library's user call SQLitePCL.Batteries.Init()?
+## Why might it be beneficial to just let my library's user call SQLitePCL.Batteries_V2.Init()?
 
 It allows them to choose which bundle they want to use.  More to the point, they could choose SQLitePCLRaw.bundle_sqlcipher if they want.
 
-## So if my library package takes a dep on SQLitePCLRaw.bundle_green, I am taking away my users' flexibility to use, say, bundle_sqlcipher instead?
+## So if my library package takes a dep on SQLitePCLRaw.bundle_green, can my users choose, say, bundle_sqlcipher instead?
 
-Yes, that's the tradeoff.  And my advice would be to NOT give up that flexibility unless you are gaining enough ease of use to make it worth it.
+With the original Batteries.Init(), no.
 
-## Why might it be better to do the dependencies and the Batteries.Init() call myself?
+With Batteries_V2.Init(), yes.
+
+## Why might it be better to do the dependencies and the Batteries_V2.Init() call myself?
 
 Maybe your library wants to use SQLite as merely an implementation detail that is not visible to users.
 
