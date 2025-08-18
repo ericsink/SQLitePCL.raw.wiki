@@ -1,4 +1,12 @@
 
+August 2025 Update:
+
+As of the SQLitePCLRaw 3.0 release, I no longer distribute no-cost SQLite builds with encryption support.
+
+The content below is the original version of this page from 2021.
+
+***
+
 When I publish nuget packages for SQLitePCLRaw, included are builds of SQLite and SQLCipher.  To distinguish these builds from other builds from other sources, I prefix the name with `e_`.  So I refer to these builds as `e_sqlite3` and `e_sqlcipher`.  
 
 It is important to note that I treat `e_sqlite3` and `e_sqlcipher` very differently.  I consider it important that `e_sqlite3` builds are kept current (although I admit I don't always meet that standard).  But `e_sqlcipher` on the other hand?  Well...
