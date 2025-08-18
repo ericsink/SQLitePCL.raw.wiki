@@ -1,1 +1,1 @@
-Welcome to the SQLitePCL.raw wiki!
+Welcome to the SQLitePCLRaw wiki!
