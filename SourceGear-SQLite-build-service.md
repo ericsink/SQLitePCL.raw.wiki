@@ -31,10 +31,10 @@ For a given package ID and version, if it is also publicly available on nuget.or
 
 ## Pricing
 
-The cost for a subscription to this service is $600 USD per year, which includes:
+The base price for a subscription to this service is $600 USD per year, which includes:
 
 - access to the build service...
-- and technical support for build-related issues...
+- and email-based technical support for build-related issues...
 - for a single development team, defined as "a group of developers that work for the same company (as either employees or contractors) and that all know each others names".
 
 Note that the service is provided on an annual subscription basis, but the packages themselves never "expire".
@@ -43,4 +43,4 @@ SourceGear also offers direct technical support for using SQLite with .NET as an
 
 ## How to purchase
 
-Contact Eric Sink (eric@sourcegear.com or eric@sqlite.org).
+Contact Eric Sink (eric@sourcegear.com or eric@sqlite.org)
