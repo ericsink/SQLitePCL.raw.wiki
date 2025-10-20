@@ -18,7 +18,7 @@ AFAIK, none of the three options are currently provided as nuget packages withou
 
 - For SQLite3MC, you can buy nuget packages with technical support from SourceGear through our SQLite build service.  Each customer who chooses that option will result in a GitHub sponsors contribution to its maintainer(s).
 
-To continue using existing SQLCipher databases without change, you can use either SQLCipher from Zetetic, or SQLite3MC.  SEE does not support SQLCipher databases.
+To continue using existing SQLCipher databases, you can use either SQLCipher from Zetetic, or SQLite3MC.  SEE does not support SQLCipher databases.
 
 More info about SourceGear's SQLite build service is here:  https://sqlite.sourcegear.com/doc/trunk/www/sqlite_build_service.md
 
