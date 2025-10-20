@@ -1,4 +1,4 @@
-Beginning with the 3.0 release SQLitePCLRaw, I no longer maintain and distribute encryption-enabled SQLite builds without cost.  The `.bundle_e_sqlcipher` package is deprecated.
+Beginning with the 3.0 release SQLitePCLRaw, I no longer maintain and distribute encryption-enabled SQLite builds without cost.  The `.bundle_e_sqlcipher` and `.bundle_e_sqlite3mc` packages are deprecated.
 
 I am aware of three different implementations of SQLite with encryption:  SEE, SQLCipher, and SQLite3MC.
 
