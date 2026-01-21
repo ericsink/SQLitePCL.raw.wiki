@@ -10,13 +10,13 @@ I am aware of three different implementations of SQLite with encryption:  SEE, S
 
 All three of these are provided as source code.  (After you purchase a SEE license, you get its source code. SQLCipher and SQLite3MC are open source.)  In all three cases, you can just build the source code and use it if you are comfortable building and integrating native code into .NET projects. Because SQLCipher and SQLite3MC are open source, that means you can use them without cost.
 
-AFAIK, none of the three options are currently provided as nuget packages without cost, but such packages are available for purchase:
+All three options can be purchased as nuget packages with technical support:
 
 - For SQLCipher, you can buy nuget packages with technical support from Zetetic.
 
 - For SEE, after purchasing a license from sqlite.org, you can buy nuget packages with technical support from SourceGear through our SQLite build service.
 
-- For SQLite3MC, you can buy nuget packages with technical support from SourceGear through our SQLite build service.  Each customer who chooses that option will result in a GitHub sponsors contribution to its maintainer(s).
+- For SQLite3MC, you can buy nuget packages with technical support from SourceGear through our SQLite build service.
 
 To continue using existing SQLCipher databases, you can use either SQLCipher from Zetetic, or SQLite3MC.  SEE does not support SQLCipher databases.
 
